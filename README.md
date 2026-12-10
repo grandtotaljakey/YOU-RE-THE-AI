@@ -17,9 +17,9 @@ A Windows-first, single-player reverse chatbot simulator. You type the assistant
 
 Alternatively, run `py game.py` (or `python game.py`) in the extracted directory. No pip packages required. Keep the terminal open while playing. Close it to stop the server.
 
-## Roguelike mode (v0.4)
+## Roguelike mode (v0.5)
 
-Each run starts with 60 reputation and no points. Customers ask follow-ups when they have a reason to continue, or leave when satisfied or frustrated. Their 1–5 star rating and written review appear once the session ends. Reviews award 1, 3, 5, 9, or 13 points and change reputation by -25, -12, -3, +6, or +12 respectively, before upgrades. Zero reputation ends the run. Every three customers advances the stage; higher stages have more demanding reviews and customers become less patient from stage 3 onward. Spend points between sessions on premium traffic, a reputation buffer, longer sessions or a PR campaign. Run progress and best customer count are saved locally. Starting a new run resets points, reputation and upgrades. Previous conversations remain archived.
+Each run starts with 60 reputation and no points. Customers ask follow-ups when they have a reason to continue, or leave when satisfied or frustrated. Their 1–5 star rating and written review appear once the session ends. Reviews award 1, 3, 5, 9, or 13 points and change reputation by -20, -8, 0, +6, or +12 respectively, before upgrades. Zero reputation ends the run. Every three customers advances the stage; higher stages have more demanding reviews and customers become less patient from stage 3 onward. Spend points between sessions on premium traffic, a reputation buffer, longer sessions or a PR campaign. Run progress and best customer count are saved locally. Starting a new run resets points, reputation and upgrades. Previous conversations remain archived.
 
 The default Qwen3 model now uses structured Ollama output for customer decisions and a separate end-of-chat review. Generation may take longer at session end. If an inference request fails, retry; no points are awarded for a failed review. Enter completes your response and Shift+Enter adds a line, with no on-screen instructions during the conversation.
 
@@ -47,8 +47,12 @@ Source content retains its original license; adapted questions are credited to t
 
 ## Scope
 
-Version 0.4 is a minimal gameplay prototype. Includes run-based scoring and upgrades; no accounts or native executable yet. Forum integration currently uses Stack Exchange titles only, not entire threads or Reddit. The browser is just the interface for the local game, not a hosted website.
+Version 0.5 is a minimal gameplay prototype. Includes run-based scoring and upgrades; no accounts or native executable yet. Forum integration currently uses Stack Exchange titles only, not entire threads or Reddit. The browser is just the interface for the local game, not a hosted website.
 
 ## Troubleshooting v0.2
 
 The first question no longer requires local inference. Offline mode opens a cached or built-in question immediately; live fetching has a short timeout. The first reply may take longer while Ollama loads the model. Check Settings for the latest error details and the terminal for loading diagnostics. If generation fails, use Retry user response. Run `ollama ps` in a second PowerShell window to see whether the model is running on GPU or CPU. For a direct inference test, run `ollama run qwen3:14b "Say hello in one sentence."`.
+
+### v0.5 review fairness and manual reset
+
+Reviews are written in the customer's first person; a perspective check requests a rewrite if needed without changing the rating. Relevant clarification and requests for necessary context count as constructive progress. Customers have more room to answer clarifications before the session limit, and a simulation-imposed ending must not count against the player. Three-star reviews no longer cost reputation. In Settings, Start new run asks for confirmation and resets reputation, points, upgrades and current progress while retaining archived conversations, model preferences and the best run. An in-progress conversation is abandoned without a review on reset. Older reviews remain unchanged.
