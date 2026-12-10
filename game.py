@@ -265,6 +265,8 @@ def reply(data):
         if decision.get("action") not in ("continue", "leave") or not isinstance(decision.get("message"), str):
             raise ValueError("Invalid customer decision.")
     msg = decision["message"].strip()[:300]
+    if len(msg.split()) > 30:
+        msg = " ".join(msg.split()[:30]).rstrip(",;:") + "…"
     if decision["action"] == "continue" and (not msg or repetitive(msg, old)):
         # A duplicate indicates this conversation has stalled; people can close the tab.
         decision["action"] = "leave"
@@ -377,7 +379,7 @@ $('live').checked=live;if(saved.light)document.body.classList.add('light');
 function current(){return chats.find(c=>c.id===active)}
 function persist(){try{localStorage.setItem('ytai-v1',JSON.stringify({chats,active,model,live,run,best,light:document.body.classList.contains('light')}))}catch{}}
 async function api(path,data){
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),path==='reply'?170000:15000);
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),path==='reply'?340000:15000);
  try{
   const opts=data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)};
   opts.signal=controller.signal;
