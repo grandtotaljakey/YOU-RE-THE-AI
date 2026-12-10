@@ -22,14 +22,14 @@ Alternatively, run `py game.py` (or `python game.py`) in the extracted directory
 - ChatGPT-inspired desktop interface, reversed roles, dark/light modes, and saved conversation sidebar.
 - Live assistant-style answer preview with a typing caret; basic bold, inline code and fenced-code formatting.
 - Simulated human personalities and context-aware replies generated via local Ollama.
-- Real opening topics from 15 public Stack Exchange communities. The first message is adapted from a real question title, with its source, author and license shown in a collapsible attribution panel.
-- Local question cache; disable "Fetch real forum questions" to use cached questions offline. If no unused cached questions are available, the game labels an AI-generated opening explicitly.
+- Real opening topics from 15 public Stack Exchange communities. The first message uses a real question title directly, with its source, author and license shown in a collapsible attribution panel. This avoids waiting for model loading before gameplay starts.
+- Local question cache; disable "Fetch real forum questions" to use cached questions offline. If no unused cached questions are available, the game labels a built-in offline example explicitly.
 - Switch between installed Ollama models in the sidebar. Refresh after installing another model.
 - Retry failed responses without losing the player's answer.
 
 ## Model choice
 
-The default is Qwen3 14B, a starting point for a 16 GB VRAM GPU. Actual speed depends on runtime settings, GPU memory use, model and context. The game uses an 8192-token context setting and retains the most recent 16 conversation messages plus the opening goal. Try another installed model if desired. Model quality is not guaranteed and simulated people can be inaccurate.
+The default is Qwen3 14B, a starting point for a 16 GB VRAM GPU. Actual speed depends on runtime settings, GPU memory use, model and context. The game uses an 4096-token context setting and retains the most recent 16 conversation messages plus the opening goal. Try another installed model if desired. Model quality is not guaranteed and simulated people can be inaccurate.
 
 ## Data and privacy
 
@@ -39,4 +39,8 @@ Source content retains its original license; adapted questions are credited to t
 
 ## Scope
 
-Version 0.1 is a minimal gameplay prototype. No accounts, scoring, company management, or native executable yet. Forum integration currently uses Stack Exchange titles only, not entire threads or Reddit. The browser is just the interface for the local game, not a hosted website.
+Version 0.2 is a minimal gameplay prototype. No accounts, scoring, company management, or native executable yet. Forum integration currently uses Stack Exchange titles only, not entire threads or Reddit. The browser is just the interface for the local game, not a hosted website.
+
+## Troubleshooting v0.2
+
+The first question no longer requires local inference. Offline mode opens a cached or built-in question immediately; live fetching has a short timeout. The first reply may take longer while Ollama loads the model. Check the status at the top of the game and the terminal log. If generation fails, use Retry user response. Run `ollama ps` in a second PowerShell window to see whether the model is running on GPU or CPU. For a direct inference test, run `ollama run qwen3:14b "Say hello in one sentence."`.
