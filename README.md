@@ -30,7 +30,7 @@ The fictional chatbot is named **Vela**, with a custom four-point star logo. Mod
 - ChatGPT-inspired desktop interface, reversed roles, dark/light modes, and saved conversation sidebar.
 - Direct assistant typing in the conversation with no player composer; basic bold, inline code and fenced-code formatting after sending. The simulated human types into the bottom composer and sends the completed message.
 - Simulated human personalities and short context-aware replies generated via local Ollama, using an explicitly labeled conversation transcript.
-- Real opening topics from 15 public Stack Exchange communities. The first message uses a real question title directly, with its source, author and license available in Settings → Source credits. This avoids waiting for model loading before gameplay starts.
+- Real opening topics from up to 58 Stack Exchange community identifiers across 48 topic groups. When a forum question is available, the first message uses its title directly, with its source, author and license available in Settings → Source credits. This avoids waiting for model loading before gameplay starts.
 - Local question cache; disable "Fetch real forum questions" to use cached questions offline. If no unused cached questions are available, the game labels a built-in offline example explicitly.
 - Switch between installed Ollama models in the sidebar. Refresh after installing another model.
 - Retry failed responses without losing the player's answer.
@@ -47,7 +47,7 @@ Source content retains its original license; adapted questions are credited to t
 
 ## Scope
 
-Version 0.5 is a minimal gameplay prototype. Includes run-based scoring and upgrades; no accounts or native executable yet. Forum integration currently uses Stack Exchange titles only, not entire threads or Reddit. The browser is just the interface for the local game, not a hosted website.
+Version 0.6 is a minimal gameplay prototype. Includes run-based scoring and upgrades; no accounts or native executable yet. Forum integration currently uses Stack Exchange titles only, not entire threads or Reddit. The browser is just the interface for the local game, not a hosted website.
 
 ## Troubleshooting v0.2
 
@@ -56,3 +56,7 @@ The first question no longer requires local inference. Offline mode opens a cach
 ### v0.5 review fairness and manual reset
 
 Reviews are written in the customer's first person; a perspective check requests a rewrite if needed without changing the rating. Relevant clarification and requests for necessary context count as constructive progress. Customers have more room to answer clarifications before the session limit, and a simulation-imposed ending must not count against the player. Three-star reviews no longer cost reputation. In Settings, Start new run asks for confirmation and resets reputation, points, upgrades and current progress while retaining archived conversations, model preferences and the best run. An in-progress conversation is abandoned without a review on reset. Older reviews remain unchanged.
+
+### v0.6 topic diversity
+
+The game selects a topic before consulting the forum cache. It avoids topic groups from the most recent 20 sessions, including prior runs, so a large cache of home repair posts cannot dominate the selection. The 48 groups include 58 distinct configured Stack Exchange site identifiers and 96 built-in example prompts, including conversational and creative requests that are not typical forum questions. If a chosen source is unavailable, an example from that topic is used instead of another random cached forum post. Offline examples can eventually repeat if the unused pool is exhausted. The existing cache and run progress are preserved.
