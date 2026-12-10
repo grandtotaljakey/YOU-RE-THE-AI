@@ -226,37 +226,137 @@ def reply(data):
 
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>You're the AI</title><style>
+<title>Vela</title><style>
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#212121;--side:#171717;--text:#ececec;--muted:#a9a9a9;--line:#383838;--bubble:#303030} body.light{color-scheme:light;--bg:#fff;--side:#f5f5f5;--text:#202020;--muted:#686868;--line:#ddd;--bubble:#f1f1f1} body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;height:100vh;display:flex;overflow:hidden} button,textarea,select{font:inherit;color:inherit} button{cursor:pointer;border:0;background:transparent;border-radius:9px;padding:8px 11px} button:hover{background:var(--bubble)} button:disabled{opacity:.45;cursor:default} aside{width:260px;background:var(--side);padding:13px;display:flex;flex-direction:column;gap:8px;flex-shrink:0} .brand{display:flex;align-items:center;justify-content:space-between;font-size:19px;font-weight:600;padding:3px 7px 13px} .new{text-align:left;display:flex;justify-content:space-between} .small{font-size:12px;color:var(--muted)} #history{flex:1;overflow:auto} .history{display:flex;width:100%;align-items:center;gap:8px;margin:2px 0;text-align:left;white-space:nowrap} .history span{overflow:hidden;text-overflow:ellipsis;flex:1} .history.active{background:var(--bubble)} .history .remove{opacity:.45;padding:0 4px;cursor:pointer} .history .remove:hover{opacity:1} .settings{border-top:1px solid var(--line);padding:12px 5px;display:grid;gap:9px} select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px;width:100%} .settings label{font-size:13px} main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative} header{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;flex-shrink:0} header strong{font-size:19px;font-weight:550} #status{font-size:12px;color:var(--muted);text-align:right} #scroll{flex:1;overflow:auto;scroll-behavior:smooth} #messages{max-width:800px;margin:auto;padding:24px 24px 36px;min-height:100%} .empty{min-height:55vh;display:grid;place-content:center;text-align:center;gap:9px} .empty h1{font-weight:550;font-size:28px;margin:0} .empty p{color:var(--muted);margin:0} .msg{margin:0 0 30px;display:flex;flex-direction:column;align-items:flex-start} .msg.human{align-items:flex-end} .content{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-size:16px} .human .content{background:var(--bubble);border-radius:24px;padding:10px 19px;max-width:82%} .player .content{width:100%}.content pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--side);border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.6 Consolas,monospace}.content code{background:var(--bubble);padding:2px 4px;border-radius:4px;font-family:Consolas,monospace} .tools{display:flex;gap:5px;color:var(--muted);font-size:13px;margin-top:7px} .source{max-width:82%;margin-top:5px;text-align:right;font-size:11px;color:var(--muted)} a{color:inherit;text-decoration:underline;text-underline-offset:2px} .draft .content:after{content:"";display:inline-block;background:currentColor;width:7px;height:15px;margin-left:3px;vertical-align:middle;animation:blink 1s steps(2) infinite}@keyframes blink{to{opacity:0}} .typing{color:var(--muted);font-size:13px;padding:8px 0;animation:pulse 1.2s infinite alternate}@keyframes pulse{to{opacity:.35}} footer{width:100%;max-width:848px;margin:0 auto;padding:0 24px 12px;flex-shrink:0} .composer{border:1px solid var(--line);background:var(--bubble);border-radius:25px;padding:12px 13px 8px;display:grid;gap:8px;box-shadow:0 3px 12px #0001} textarea{background:transparent;border:0;outline:0;resize:none;width:100%;min-height:44px;max-height:160px;padding:3px 8px;line-height:1.5} .controls{display:flex;align-items:center;justify-content:space-between}.send{background:var(--text);color:var(--bg);width:36px;height:36px;border-radius:50%;padding:0;font-size:23px;line-height:1}.send:hover{background:var(--text);opacity:.8}.note{text-align:center;margin-top:8px;color:var(--muted);font-size:11px} #error{color:#e29b88;font-size:13px;min-height:0;margin-bottom:5px;white-space:pre-wrap} #error:empty{display:none}.dot{height:8px;width:8px;background:#888;display:inline-block;border-radius:50%;margin-right:6px}.dot.ok{background:#55b987}.row{display:flex;align-items:center;gap:5px}.retry{border:1px solid var(--line);margin:5px 0}.hidden{display:none!important} @media(max-width:720px){aside{width:190px}header{padding:0 12px}#messages,footer{padding-left:15px;padding-right:15px}}
-</style></head><body>
-<aside><div class="brand"><span>You're the AI</span><button id="theme" title="Switch theme">◐</button></div><button class="new" id="new">New conversation <span>＋</span></button><div class="small" style="padding:9px 10px 0">Recent</div><div id="history"></div><div class="settings"><label for="model">Local model</label><select id="model"><option value="qwen3:14b">qwen3:14b</option></select><button id="refresh" style="text-align:left;padding:2px">Refresh models</button><label><input type="checkbox" id="live" checked> Fetch real forum questions</label><div class="small" id="connection">Checking Ollama…</div><div class="small">Prototype 0.2 · Local simulation</div></div></aside>
-<main><header><strong>You're the AI <span style="color:var(--muted);font-size:14px">⌄</span></strong><div id="status">No conversation</div></header><div id="scroll"><div id="messages"></div></div><footer><div id="error"></div><div class="composer"><textarea id="input" placeholder="Respond as the AI…" rows="1" disabled></textarea><div class="controls"><span class="small">You are the assistant</span><button class="send" id="send" title="Send response" disabled>↑</button></div></div><div class="note">You're the AI is a local game, not the official ChatGPT service. Enter to send · Shift+Enter for a new line.</div></footer></main>
+ .brand{justify-content:flex-start;gap:8px}.brand>button{margin-left:auto}.logo{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none}.logo svg{width:100%;height:100%}.empty .logo{width:48px;height:48px;margin:0 auto 8px}.assistant-editor{width:100%;outline:0;min-height:26px;white-space:pre-wrap;overflow-wrap:anywhere;caret-color:var(--text);cursor:text}.assistant-editor:empty:before{content:"";display:inline-block;background:currentColor;width:7px;height:16px;vertical-align:middle;animation:blink 1s steps(2) infinite}.editor-tools{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:10px}.editor-tools button{background:var(--bubble);font-size:12px}.human-compose{white-space:pre-wrap;overflow-wrap:anywhere;min-height:44px;max-height:160px;overflow:auto;padding:6px 8px;font-size:16px}.human-compose.idle{color:var(--muted)}.human-compose.writing:after{content:"";display:inline-block;width:1px;height:17px;background:var(--text);margin-left:2px;vertical-align:middle;animation:blink 1s steps(2) infinite}.composer{min-height:92px}.composer .send{opacity:.45;cursor:default}.composer .send.active{opacity:1}.settings-panel{position:absolute;z-index:10;left:12px;bottom:60px;width:300px;max-height:75vh;overflow:auto;background:var(--side);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 8px 28px #0004;display:grid;gap:11px}.settings-panel h3{font-size:15px;margin:0;display:flex;align-items:center;justify-content:space-between}.settings-panel label{font-size:13px}.settings-panel .small{overflow-wrap:anywhere}.sidebar-bottom{position:relative}.settings-toggle{width:100%;text-align:left}.problem{color:var(--muted);font-size:13px;margin:10px 0}.empty button{background:var(--bubble);justify-self:center}</style></head><body>
+<aside><div class="brand"><span class="logo"><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 3 24.5 15.5 37 20 24.5 24.5 20 37 15.5 24.5 3 20 15.5 15.5Z"/><path d="m30 3 1.8 5.2L37 10l-5.2 1.8L30 17l-1.8-5.2L23 10l5.2-1.8Z" opacity=".5"/></svg></span><span>Vela</span><button id="theme" title="Switch theme">◐</button></div><button class="new" id="new">New chat <span>＋</span></button><div class="small" style="padding:9px 10px 0">Recent</div><div id="history"></div><div class="sidebar-bottom"><button class="settings-toggle" id="settings-toggle">⚙ &nbsp; Settings</button><div id="settings" class="settings-panel hidden"><h3>Settings <button id="close-settings" title="Close">×</button></h3><label for="model">Local model</label><select id="model"><option value="qwen3:14b">qwen3:14b</option></select><button id="refresh" style="text-align:left;padding:2px">Refresh models</button><label><input type="checkbox" id="live" checked> Fetch real forum questions</label><div class="small" id="connection">Checking Ollama…</div><div class="small" id="diagnostic"></div><details><summary>Source credits</summary><div class="small" id="credits"></div></details><div class="small">You’re the AI · Prototype 0.3</div></div></div></aside>
+<main><header><strong>Vela <span style="color:var(--muted);font-size:14px">⌄</span></strong></header><div id="scroll"><div id="messages"></div></div><footer><div class="composer" aria-label="Simulated user message composer"><div id="human-input" class="human-compose idle">Ask anything</div><div class="controls"><span class="small" style="font-size:22px">＋</span><button class="send" id="human-send" disabled title="User sends message">↑</button></div></div><div class="note">Vela can make mistakes. Check important info.</div></footer></main>
 <script>
 const $=id=>document.getElementById(id);
 const E=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 let saved={};try{saved=JSON.parse(localStorage.getItem('ytai-v1')||'{}')}catch{}
-let chats=Array.isArray(saved.chats)?saved.chats:[], active=saved.active||null, model=saved.model||'qwen3:14b', busy=false, available=false, error='', draftNode=null, drafts={}, live=saved.live!==false;
+let chats=Array.isArray(saved.chats)?saved.chats:[],active=saved.active||null,model=saved.model||'qwen3:14b',live=saved.live!==false,busy=false,error='',technical='',drafts={},editor=null;
 $('live').checked=live;if(saved.light)document.body.classList.add('light');
 function current(){return chats.find(c=>c.id===active)}
 function persist(){try{localStorage.setItem('ytai-v1',JSON.stringify({chats,active,model,live,light:document.body.classList.contains('light')}))}catch{}}
-async function api(path,data){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),path==='reply'?170000:15000);try{const opts=data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)};opts.signal=controller.signal;const r=await fetch('/api/'+path,opts);const j=await r.json();if(!r.ok)throw Error(j.error||'Request failed');return j}catch(e){if(e.name==='AbortError')throw Error('Request timed out. Check the game terminal and Ollama.');throw e}finally{clearTimeout(timer)}}
+async function api(path,data){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),path==='reply'?170000:15000);
+ try{
+  const opts=data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)};
+  opts.signal=controller.signal;
+  const r=await fetch('/api/'+path,opts),j=await r.json();
+  if(!r.ok)throw Error(j.error||'Request failed');return j;
+ }catch(e){if(e.name==='AbortError')throw Error('Request timed out. Check the game terminal and Ollama.');throw e}
+ finally{clearTimeout(timer)}
+}
 function bottom(){const el=$('scroll');el.scrollTop=el.scrollHeight}
 function link(url,text){const a=E('a','',text);try{const u=new URL(url);if(u.protocol==='https:')a.href=u.href}catch{}a.target='_blank';a.rel='noopener noreferrer';return a}
+function credits(){
+ const el=$('credits'),c=current();el.replaceChildren();
+ if(!c){el.textContent='Open a chat to view its source credits.';return}
+ if(!c.source){el.textContent=c.offline_example?'Built-in offline question.':'Generated question.';return}
+ const p=E('p');
+ p.append(link(c.source.url,c.source.title),document.createTextNode(' · '));
+ p.append(c.source.author_url?link(c.source.author_url,c.source.author):document.createTextNode(c.source.author));
+ p.append(document.createTextNode(' · '+c.source.license+' · '+(c.original?'Original title':'Adapted for simulation')));
+ el.append(p)
+}
 function formatPlayer(el,value){const parts=value.split(/(```[\s\S]*?```)/g);for(const part of parts){if(part.startsWith('```')&&part.endsWith('```')){const lines=part.slice(3,-3).split('\n');const pre=E('pre','code');pre.textContent=lines.length>1&&/^[\w+-]*$/.test(lines[0])?lines.slice(1).join('\n'):lines.join('\n');el.append(pre)}else{for(const chunk of part.split(/(\*\*[^*\n]+\*\*|`[^`\n]+`)/g)){if(chunk.startsWith('**')&&chunk.endsWith('**')&&chunk.length>4)el.append(E('strong','',chunk.slice(2,-2)));else if(chunk.startsWith('`')&&chunk.endsWith('`')&&chunk.length>2)el.append(E('code','',chunk.slice(1,-1)));else el.append(document.createTextNode(chunk))}}}}
-function message(m,c,i){const row=E('div','msg '+m.role);const content=E('div','content');if(m.role==='player')formatPlayer(content,m.text);else content.textContent=m.text;row.append(content);if(m.role==='human'&&i===0&&c.source){const s=E('details','source');s.append(E('summary','','Forum source'));const p=E('div','');p.append(link(c.source.url,c.source.title),document.createTextNode(' · '));p.append(c.source.author_url?link(c.source.author_url,c.source.author):document.createTextNode(c.source.author));p.append(document.createTextNode(' · '+c.source.license+' · '+(c.original?'Original title':'Adapted for simulation')));s.append(p);row.append(s)}else if(m.role==='human'&&i===0){row.append(E('div','source','Built-in offline example · not a forum post'))}
-if(m.role==='player'){const tools=E('div','tools');const copy=E('button','','Copy');copy.onclick=()=>navigator.clipboard.writeText(m.text).then(()=>{copy.textContent='Copied'}).catch(()=>{});tools.append(copy);row.append(tools)}return row}
-function render(){const c=current();const box=$('messages');box.replaceChildren();draftNode=null;const h=$('history');h.replaceChildren();chats.forEach(x=>{const b=E('button','history'+(x.id===active?' active':''));b.append(E('span','',x.messages[0]?.text.slice(0,65)||'New conversation'));const del=E('span','remove','×');del.title='Delete conversation';del.onclick=e=>{e.stopPropagation();if(busy)return;chats=chats.filter(y=>y!==x);if(active===x.id)active=chats[0]?.id||null;delete drafts[x.id];persist();render()};b.append(del);b.onclick=()=>{if(busy)return;active=x.id;error='';persist();render();bottom()};h.append(b)});
-if(!c){const empty=E('div','empty');empty.append(E('h1','','What will they ask you?'),E('p','','Start a conversation. You are the chatbot.'));const btn=E('button','retry',busy?'Finding a question…':'Start conversation');btn.disabled=busy;btn.onclick=start;empty.append(btn);box.append(empty)}
-else{c.messages.forEach((m,i)=>box.append(message(m,c,i)));if(busy)box.append(E('div','typing','User is typing…'));if(!busy&&c.messages.at(-1)?.role==='player'){const retry=E('button','retry','Retry user response');retry.onclick=respond;box.append(retry)}if(!busy&&c.messages.at(-1)?.role==='human'){const row=E('div','msg player draft');draftNode=E('div','content','');row.append(draftNode);row.style.display='none';box.append(row)}}
-$('input').disabled=busy||!c||c.messages.at(-1)?.role!=='human';$('input').value=c?drafts[c.id]||'':'';$('send').disabled=$('input').disabled||!$('input').value.trim();$('new').disabled=busy;$('model').disabled=busy;$('status').textContent=busy?'Simulated user is typing…':c?'Conversation active':'No conversation';$('error').textContent=error||c?.warning||'';updateDraft();bottom()}
-function updateDraft(){const input=$('input');const c=current();if(c)drafts[c.id]=input.value;if(draftNode){draftNode.replaceChildren();formatPlayer(draftNode,input.value);draftNode.parentNode.style.display=input.value?'':'none'}input.style.height='auto';input.style.height=Math.min(input.scrollHeight,160)+'px';$('send').disabled=input.disabled||!input.value.trim()}
-$('input').addEventListener('input',()=>{updateDraft();bottom()});$('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}});
-async function check(){try{const j=await api('models');const names=j.models||[];const sel=$('model');sel.replaceChildren();for(const n of [...new Set([model,...names])]){const o=E('option','',n);o.value=n;sel.append(o)}sel.value=model;available=names.includes(model);$('connection').replaceChildren(E('span','dot'+(available?' ok':'')),document.createTextNode(available?'Model installed · ready to load':names.length?'Select an installed model':'No installed models'))}catch(e){available=false;$('connection').textContent='Ollama offline — start it first'}}
-async function start(){if(busy)return;busy=true;error='';render();try{const excluded=chats.map(c=>c.source?.id).filter(Boolean);const j=await api('new',{model,live,excluded,used_openings:chats.map(c=>c.messages[0]?.text).filter(Boolean)});const c={...j,id:globalThis.crypto?.randomUUID?.()||String(Date.now())+'-'+Math.random().toString(36).slice(2),messages:[{role:'human',text:j.message}]};delete c.message;chats.unshift(c);active=c.id;persist()}catch(e){error=e.message}finally{busy=false;render();if(!$('input').disabled)$('input').focus()}}
-async function respond(){const c=current();if(busy||!c||c.messages.at(-1)?.role!=='player')return;busy=true;error='';render();try{const j=await api('reply',{model,style:c.style,goal:c.goal,messages:c.messages});c.messages.push({role:'human',text:j.message});c.warning='';persist()}catch(e){error=e.message}finally{busy=false;render();if(!$('input').disabled)$('input').focus()}}
-function send(){const c=current();const value=$('input').value.trim();if(busy||!c||!value||c.messages.at(-1)?.role!=='human')return;c.messages.push({role:'player',text:value});delete drafts[c.id];$('input').value='';persist();respond()}
-$('new').onclick=start;$('send').onclick=send;$('refresh').onclick=check;$('model').onchange=()=>{model=$('model').value;persist();check()};$('live').onchange=()=>{live=$('live').checked;persist()};$('theme').onclick=()=>{document.body.classList.toggle('light');persist()};render();check();
-let statusPolling=false;setInterval(async()=>{if(!busy||statusPolling)return;statusPolling=true;try{const j=await api('status');if(busy){$('status').textContent=j.progress;const t=document.querySelector('.typing');if(t)t.textContent=j.progress}}catch{}finally{statusPolling=false}},1000);
+
+function message(m){
+ const row=E('div','msg '+m.role),content=E('div','content');
+ if(m.role==='player')formatPlayer(content,m.text);else content.textContent=m.text;
+ row.append(content);
+ if(m.role==='player'){
+  const tools=E('div','tools'),copy=E('button','','Copy');
+  copy.onclick=()=>navigator.clipboard.writeText(m.text).then(()=>{copy.textContent='Copied'}).catch(()=>{});
+  tools.append(copy);row.append(tools)
+ }
+ return row
+}
+function resetComposer(){
+ const box=$('human-input');box.textContent='Ask anything';box.className='human-compose idle';$('human-send').classList.remove('active')
+}
+function render(){
+ const c=current(),box=$('messages'),h=$('history');box.replaceChildren();h.replaceChildren();editor=null;
+ chats.forEach(x=>{
+  const b=E('button','history'+(x.id===active?' active':''));
+  b.append(E('span','',x.messages[0]?.text.slice(0,65)||'New chat'));
+  const del=E('span','remove','×');del.title='Delete conversation';
+  del.onclick=e=>{e.stopPropagation();if(busy)return;chats=chats.filter(y=>y!==x);if(active===x.id)active=chats[0]?.id||null;delete drafts[x.id];error='';persist();render();focusEditor()};
+  b.append(del);b.onclick=()=>{if(busy)return;active=x.id;error='';persist();render();focusEditor()};h.append(b)
+ });
+ if(!c){
+  const empty=E('div','empty'),mark=E('span','logo');mark.innerHTML='<svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 3 24.5 15.5 37 20 24.5 24.5 20 37 15.5 24.5 3 20 15.5 15.5Z"/><path d="m30 3 1.8 5.2L37 10l-5.2 1.8L30 17l-1.8-5.2L23 10l5.2-1.8Z" opacity=".5"/></svg>';
+  empty.append(mark,E('h1','','What can I help with?'));
+  if(!busy){const btn=E('button','','Start conversation');btn.onclick=start;empty.append(btn)}
+  box.append(empty)
+ }else{
+  c.messages.forEach(m=>box.append(message(m)));
+  if(!busy&&c.messages.at(-1)?.role==='player'){const retry=E('button','retry','Retry');retry.onclick=respond;box.append(retry)}
+  if(!busy&&c.messages.at(-1)?.role==='human'){
+   const row=E('div','msg player');editor=E('div','content assistant-editor');
+   editor.contentEditable='plaintext-only';editor.setAttribute('aria-label','Write assistant response directly in chat');editor.spellcheck=false;editor.textContent=drafts[c.id]||'';
+   const tools=E('div','editor-tools'),hint=E('span','small','Enter to finish · Shift+Enter for a new line'),done=E('button','','Finish response');
+   done.disabled=!editor.innerText.trim();done.onclick=send;tools.append(hint,done);row.append(editor,tools);box.append(row);
+   editor.addEventListener('input',()=>{drafts[c.id]=editor.innerText;done.disabled=!editor.innerText.trim();bottom()});
+   editor.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}})
+  }
+ }
+ if(error)box.append(E('div','problem',error));
+ $('new').disabled=busy;$('model').disabled=busy;credits();$('diagnostic').textContent=technical;bottom()
+}
+function focusEditor(){
+ if(!editor)return;editor.focus({preventScroll:true});const selection=window.getSelection(),range=document.createRange();range.selectNodeContents(editor);range.collapse(false);selection.removeAllRanges();selection.addRange(range)
+}
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function typeHuman(text){
+ const box=$('human-input'),chars=Array.from(text);box.className='human-compose writing';box.textContent='';
+ const step=Math.max(1,Math.ceil(chars.length/95));
+ for(let i=0;i<chars.length;i+=step){box.textContent=chars.slice(0,i+step).join('');box.scrollTop=box.scrollHeight;await wait(15+Math.random()*37+(chars[i]===' '?15:0))}
+ box.className='human-compose';$('human-send').classList.add('active');await wait(220+Math.random()*180);resetComposer()
+}
+async function check(){
+ try{
+  const j=await api('models'),names=j.models||[],sel=$('model');sel.replaceChildren();
+  for(const n of [...new Set([model,...names])]){const o=E('option','',n);o.value=n;sel.append(o)}
+  sel.value=model;$('connection').textContent=names.includes(model)?'Model installed':names.length?'Select an installed model':'No installed models'
+ }catch(e){$('connection').textContent='Ollama offline — start it first'}
+}
+async function start(){
+ if(busy)return;busy=true;error='';technical='';active=null;render();resetComposer();
+ try{
+  const excluded=chats.map(c=>c.source?.id).filter(Boolean);
+  const j=await api('new',{model,live,excluded,used_openings:chats.map(c=>c.messages[0]?.text).filter(Boolean)});
+  await typeHuman(j.message);
+  const c={...j,id:globalThis.crypto?.randomUUID?.()||String(Date.now())+'-'+Math.random().toString(36).slice(2),messages:[{role:'human',text:j.message}]};
+  delete c.message;chats.unshift(c);active=c.id;technical=c.warning||'';persist()
+ }catch(e){technical=e.message;error='Could not start the conversation. Try again.'}
+ finally{busy=false;resetComposer();render();focusEditor()}
+}
+async function respond(){
+ const c=current();if(busy||!c||c.messages.at(-1)?.role!=='player')return;
+ busy=true;error='';technical='';render();resetComposer();
+ try{
+  const j=await api('reply',{model,style:c.style,goal:c.goal,messages:c.messages});
+  await typeHuman(j.message);c.messages.push({role:'human',text:j.message});c.warning='';persist()
+ }catch(e){technical=e.message;error='Message failed to arrive. Try again.'}
+ finally{busy=false;resetComposer();render();focusEditor()}
+}
+function send(){
+ const c=current(),value=editor?.innerText.trim();
+ if(busy||!c||!value||c.messages.at(-1)?.role!=='human')return;
+ c.messages.push({role:'player',text:value});delete drafts[c.id];persist();respond()
+}
+$('new').onclick=start;
+$('refresh').onclick=check;
+$('model').onchange=()=>{model=$('model').value;persist();check()};
+$('live').onchange=()=>{live=$('live').checked;persist()};
+$('theme').onclick=()=>{document.body.classList.toggle('light');persist()};
+$('settings-toggle').onclick=()=>{$('settings').classList.toggle('hidden');credits()};
+$('close-settings').onclick=()=>{$('settings').classList.add('hidden');focusEditor()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('settings').classList.add('hidden');focusEditor()}});
+render();check();focusEditor();
 </script></body></html>"""
 
 class Handler(BaseHTTPRequestHandler):
