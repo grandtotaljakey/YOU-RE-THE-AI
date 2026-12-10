@@ -295,17 +295,87 @@ PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vela</title><style>
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#212121;--side:#171717;--text:#ececec;--muted:#a9a9a9;--line:#383838;--bubble:#303030} body.light{color-scheme:light;--bg:#fff;--side:#f5f5f5;--text:#202020;--muted:#686868;--line:#ddd;--bubble:#f1f1f1} body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;height:100vh;display:flex;overflow:hidden} button,textarea,select{font:inherit;color:inherit} button{cursor:pointer;border:0;background:transparent;border-radius:9px;padding:8px 11px} button:hover{background:var(--bubble)} button:disabled{opacity:.45;cursor:default} aside{width:260px;background:var(--side);padding:13px;display:flex;flex-direction:column;gap:8px;flex-shrink:0} .brand{display:flex;align-items:center;justify-content:space-between;font-size:19px;font-weight:600;padding:3px 7px 13px} .new{text-align:left;display:flex;justify-content:space-between} .small{font-size:12px;color:var(--muted)} #history{flex:1;overflow:auto} .history{display:flex;width:100%;align-items:center;gap:8px;margin:2px 0;text-align:left;white-space:nowrap} .history span{overflow:hidden;text-overflow:ellipsis;flex:1} .history.active{background:var(--bubble)} .history .remove{opacity:.45;padding:0 4px;cursor:pointer} .history .remove:hover{opacity:1} .settings{border-top:1px solid var(--line);padding:12px 5px;display:grid;gap:9px} select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px;width:100%} .settings label{font-size:13px} main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative} header{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;flex-shrink:0} header strong{font-size:19px;font-weight:550} #status{font-size:12px;color:var(--muted);text-align:right} #scroll{flex:1;overflow:auto;scroll-behavior:smooth} #messages{max-width:800px;margin:auto;padding:24px 24px 36px;min-height:100%} .empty{min-height:55vh;display:grid;place-content:center;text-align:center;gap:9px} .empty h1{font-weight:550;font-size:28px;margin:0} .empty p{color:var(--muted);margin:0} .msg{margin:0 0 30px;display:flex;flex-direction:column;align-items:flex-start} .msg.human{align-items:flex-end} .content{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-size:16px} .human .content{background:var(--bubble);border-radius:24px;padding:10px 19px;max-width:82%} .player .content{width:100%}.content pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--side);border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.6 Consolas,monospace}.content code{background:var(--bubble);padding:2px 4px;border-radius:4px;font-family:Consolas,monospace} .tools{display:flex;gap:5px;color:var(--muted);font-size:13px;margin-top:7px} .source{max-width:82%;margin-top:5px;text-align:right;font-size:11px;color:var(--muted)} a{color:inherit;text-decoration:underline;text-underline-offset:2px} .draft .content:after{content:"";display:inline-block;background:currentColor;width:7px;height:15px;margin-left:3px;vertical-align:middle;animation:blink 1s steps(2) infinite}@keyframes blink{to{opacity:0}} .typing{color:var(--muted);font-size:13px;padding:8px 0;animation:pulse 1.2s infinite alternate}@keyframes pulse{to{opacity:.35}} footer{width:100%;max-width:848px;margin:0 auto;padding:0 24px 12px;flex-shrink:0} .composer{border:1px solid var(--line);background:var(--bubble);border-radius:25px;padding:12px 13px 8px;display:grid;gap:8px;box-shadow:0 3px 12px #0001} textarea{background:transparent;border:0;outline:0;resize:none;width:100%;min-height:44px;max-height:160px;padding:3px 8px;line-height:1.5} .controls{display:flex;align-items:center;justify-content:space-between}.send{background:var(--text);color:var(--bg);width:36px;height:36px;border-radius:50%;padding:0;font-size:23px;line-height:1}.send:hover{background:var(--text);opacity:.8}.note{text-align:center;margin-top:8px;color:var(--muted);font-size:11px} #error{color:#e29b88;font-size:13px;min-height:0;margin-bottom:5px;white-space:pre-wrap} #error:empty{display:none}.dot{height:8px;width:8px;background:#888;display:inline-block;border-radius:50%;margin-right:6px}.dot.ok{background:#55b987}.row{display:flex;align-items:center;gap:5px}.retry{border:1px solid var(--line);margin:5px 0}.hidden{display:none!important} @media(max-width:720px){aside{width:190px}header{padding:0 12px}#messages,footer{padding-left:15px;padding-right:15px}}
- .brand{justify-content:flex-start;gap:8px}.brand>button{margin-left:auto}.logo{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none}.logo svg{width:100%;height:100%}.empty .logo{width:48px;height:48px;margin:0 auto 8px}.assistant-editor{width:100%;outline:0;min-height:26px;white-space:pre-wrap;overflow-wrap:anywhere;caret-color:var(--text);cursor:text}.assistant-editor:empty:before{content:"";display:inline-block;background:currentColor;width:7px;height:16px;vertical-align:middle;animation:blink 1s steps(2) infinite}.editor-tools{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:10px}.editor-tools button{background:var(--bubble);font-size:12px}.human-compose{white-space:pre-wrap;overflow-wrap:anywhere;min-height:44px;max-height:160px;overflow:auto;padding:6px 8px;font-size:16px}.human-compose.idle{color:var(--muted)}.human-compose.writing:after{content:"";display:inline-block;width:1px;height:17px;background:var(--text);margin-left:2px;vertical-align:middle;animation:blink 1s steps(2) infinite}.composer{min-height:92px}.composer .send{opacity:.45;cursor:default}.composer .send.active{opacity:1}.settings-panel{position:absolute;z-index:10;left:12px;bottom:60px;width:300px;max-height:75vh;overflow:auto;background:var(--side);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 8px 28px #0004;display:grid;gap:11px}.settings-panel h3{font-size:15px;margin:0;display:flex;align-items:center;justify-content:space-between}.settings-panel label{font-size:13px}.settings-panel .small{overflow-wrap:anywhere}.sidebar-bottom{position:relative}.settings-toggle{width:100%;text-align:left}.problem{color:var(--muted);font-size:13px;margin:10px 0}.empty button{background:var(--bubble);justify-self:center}</style></head><body>
-<aside><div class="brand"><span class="logo"><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 3 24.5 15.5 37 20 24.5 24.5 20 37 15.5 24.5 3 20 15.5 15.5Z"/><path d="m30 3 1.8 5.2L37 10l-5.2 1.8L30 17l-1.8-5.2L23 10l5.2-1.8Z" opacity=".5"/></svg></span><span>Vela</span><button id="theme" title="Switch theme">◐</button></div><button class="new" id="new">New chat <span>＋</span></button><div class="small" style="padding:9px 10px 0">Recent</div><div id="history"></div><div class="sidebar-bottom"><button class="settings-toggle" id="settings-toggle">⚙ &nbsp; Settings</button><div id="settings" class="settings-panel hidden"><h3>Settings <button id="close-settings" title="Close">×</button></h3><label for="model">Local model</label><select id="model"><option value="qwen3:14b">qwen3:14b</option></select><button id="refresh" style="text-align:left;padding:2px">Refresh models</button><label><input type="checkbox" id="live" checked> Fetch real forum questions</label><div class="small" id="connection">Checking Ollama…</div><div class="small" id="diagnostic"></div><details><summary>Source credits</summary><div class="small" id="credits"></div></details><div class="small">You’re the AI · Prototype 0.3</div></div></div></aside>
+ .brand{justify-content:flex-start;gap:8px}.brand>button{margin-left:auto}.logo{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none}.logo svg{width:100%;height:100%}.empty .logo{width:48px;height:48px;margin:0 auto 8px}.assistant-editor{width:100%;outline:0;min-height:26px;white-space:pre-wrap;overflow-wrap:anywhere;caret-color:var(--text);cursor:text}.assistant-editor:empty:before{content:"";display:inline-block;background:currentColor;width:7px;height:16px;vertical-align:middle;animation:blink 1s steps(2) infinite}.editor-tools{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:10px}.editor-tools button{background:var(--bubble);font-size:12px}.human-compose{white-space:pre-wrap;overflow-wrap:anywhere;min-height:44px;max-height:160px;overflow:auto;padding:6px 8px;font-size:16px}.human-compose.idle{color:var(--muted)}.human-compose.writing:after{content:"";display:inline-block;width:1px;height:17px;background:var(--text);margin-left:2px;vertical-align:middle;animation:blink 1s steps(2) infinite}.composer{min-height:92px}.composer .send{opacity:.45;cursor:default}.composer .send.active{opacity:1}.settings-panel{position:absolute;z-index:10;left:12px;bottom:60px;width:300px;max-height:75vh;overflow:auto;background:var(--side);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 8px 28px #0004;display:grid;gap:11px}.settings-panel h3{font-size:15px;margin:0;display:flex;align-items:center;justify-content:space-between}.settings-panel label{font-size:13px}.settings-panel .small{overflow-wrap:anywhere}.sidebar-bottom{position:relative}.settings-toggle{width:100%;text-align:left}.problem{color:var(--muted);font-size:13px;margin:10px 0}.empty button{background:var(--bubble);justify-self:center} .run-panel{max-width:720px;margin:22px auto 12px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--side)}.run-panel h2{font-size:22px;font-weight:550;margin:0 0 12px}.run-panel h3{font-size:15px;margin:20px 0 8px}.review-stars{font-size:25px;letter-spacing:3px;color:#e4b85d}.review-text{font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 16px}.run-stats{display:flex;gap:20px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.run-stat{flex:1;min-width:90px}.run-stat strong{display:block;font-size:23px;font-weight:550}.run-stat span{color:var(--muted);font-size:12px}.upgrade-list{display:grid;gap:8px}.upgrade{padding:12px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;gap:10px}.upgrade>div{flex:1;min-width:0}.upgrade b{font-weight:550}.upgrade p{margin:2px 0 0;font-size:12px;color:var(--muted)}.upgrade button{white-space:nowrap;border:1px solid var(--line);background:var(--bubble)}.run-next{margin-top:18px;width:100%;background:var(--text);color:var(--bg);font-weight:600}.run-next:hover{background:var(--text);opacity:.85}.run-meter{height:5px;border-radius:8px;background:var(--line);overflow:hidden;margin:7px 0 12px}.run-meter>div{height:100%;background:#76ba96;transition:width .3s}.review-label{color:var(--muted);font-size:12px;margin-bottom:5px}.run-archive{color:var(--muted);font-size:13px}.run-panel .small{line-height:1.5}</style></head><body>
+<aside><div class="brand"><span class="logo"><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 3 24.5 15.5 37 20 24.5 24.5 20 37 15.5 24.5 3 20 15.5 15.5Z"/><path d="m30 3 1.8 5.2L37 10l-5.2 1.8L30 17l-1.8-5.2L23 10l5.2-1.8Z" opacity=".5"/></svg></span><span>Vela</span><button id="theme" title="Switch theme">◐</button></div><button class="new" id="new">New chat <span>＋</span></button><div class="small" style="padding:9px 10px 0">Recent</div><div id="history"></div><div class="sidebar-bottom"><button class="settings-toggle" id="settings-toggle">⚙ &nbsp; Settings</button><div id="settings" class="settings-panel hidden"><h3>Settings <button id="close-settings" title="Close">×</button></h3><label for="model">Local model</label><select id="model"><option value="qwen3:14b">qwen3:14b</option></select><button id="refresh" style="text-align:left;padding:2px">Refresh models</button><label><input type="checkbox" id="live" checked> Fetch real forum questions</label><div class="small" id="connection">Checking Ollama…</div><div class="small" id="diagnostic"></div><details><summary>Source credits</summary><div class="small" id="credits"></div></details><div class="small">You’re the AI · Prototype 0.4</div></div></div></aside>
 <main><header><strong>Vela <span style="color:var(--muted);font-size:14px">⌄</span></strong></header><div id="scroll"><div id="messages"></div></div><footer><div class="composer" aria-label="Simulated user message composer"><div id="human-input" class="human-compose idle">Ask anything</div><div class="controls"><span class="small" style="font-size:22px">＋</span><button class="send" id="human-send" disabled title="User sends message">↑</button></div></div><div class="note">Vela can make mistakes. Check important info.</div></footer></main>
 <script>
 const $=id=>document.getElementById(id);
 const E=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 let saved={};try{saved=JSON.parse(localStorage.getItem('ytai-v1')||'{}')}catch{}
 let chats=Array.isArray(saved.chats)?saved.chats:[],active=saved.active||null,model=saved.model||'qwen3:14b',live=saved.live!==false,busy=false,error='',technical='',drafts={},editor=null;
+function newRun(){return {id:Date.now()+'-'+Math.random().toString(36).slice(2),reputation:60,points:0,count:0,stars:0,upgrades:{},pending:null,active:null,dead:false}}
+let run=saved.run&&saved.run.upgrades?saved.run:newRun();
+let best=Number(saved.best)||0;
+if(!saved.run){active=null}
+function stage(){return 1+Math.floor(run.count/3)}
+function activeCustomer(){return chats.find(c=>c.id===run.active)}
+function canStart(){return !busy&&!run.dead&&!run.active&&!run.pending}
+function stats(){return [{name:'Reputation',value:run.reputation+'/100'},{name:'Points',value:run.points},{name:'Customers',value:run.count},{name:'Rating',value:run.count?(run.stars/run.count).toFixed(1)+'/5':'—'}]}
+const UPGRADES=[
+ {id:'bonus',name:'Premium traffic',cost:18,max:3,desc:'+3 points for each review rated 4 or 5 stars per level.'},
+ {id:'buffer',name:'Reputation buffer',cost:20,max:3,desc:'Reduce reputation loss from negative reviews by 4 per level.'},
+ {id:'patience',name:'Longer sessions',cost:15,max:2,desc:'Customers allow one extra response per level before leaving.'},
+ {id:'repair',name:'PR campaign',cost:14,max:99,desc:'Restore 18 reputation immediately. Repeatable.'}
+];
+function price(u){return u.cost+(u.id==='repair'?0:6*(run.upgrades[u.id]||0))}
+function applyReview(c,review){
+ if(c.review||run.active!==c.id)return;
+ const stars=review.stars,base=[0,-25,-12,-3,6,12][stars];
+ const delta=base<0?Math.min(0,base+4*(run.upgrades.buffer||0)):base;
+ const gained=[0,1,3,5,9,13][stars]+(stars>=4?3*(run.upgrades.bonus||0):0);
+ const before=run.reputation;run.reputation=Math.max(0,Math.min(100,before+delta));
+ run.points+=gained;run.count++;run.stars+=stars;run.dead=run.reputation===0;
+ best=Math.max(best,run.count);
+ c.review={stars,text:review.text,gained,delta:run.reputation-before};
+ c.ended=true;run.active=null;run.pending=c.id;
+ persist()
+}
+function buy(u){
+ if(busy||run.dead||!run.pending)return;
+ const level=run.upgrades[u.id]||0,cost=price(u);
+ if(run.points<cost||level>=u.max||(u.id==='repair'&&run.reputation>=100))return;
+ run.points-=cost;
+ if(u.id==='repair')run.reputation=Math.min(100,run.reputation+18);
+ else run.upgrades[u.id]=level+1;
+ persist();render()
+}
+function nextCustomer(){
+ if(busy||!run.pending)return;
+ if(run.dead){run=newRun();active=null;persist();render();start();return}
+ run.pending=null;active=null;persist();render();start()
+}
+function showRunPanel(c){
+ const panel=E('section','run-panel');
+ const review=c?.review;
+ panel.append(E('div','review-label',run.dead?'RUN ENDED':review?'CUSTOMER REVIEW':'NEW RUN'));
+ panel.append(E('h2','',run.dead?'Vela has been shut down':review?'Customer finished their session':'Build your reputation'));
+ if(review){
+  panel.append(E('div','review-stars','★'.repeat(review.stars)+'☆'.repeat(5-review.stars)));
+  panel.append(E('p','review-text',review.text));
+  panel.append(E('p','small','+'+review.gained+' points · '+(review.delta>=0?'+':'')+review.delta+' reputation'))
+ }else panel.append(E('p','small','Answer customers, earn reviews and upgrade Vela. If reputation reaches zero, the run ends.'));
+ const bar=E('div','run-meter'),fill=E('div');fill.style.width=run.reputation+'%';bar.append(fill);panel.append(bar);
+ const stat=E('div','run-stats');
+ stats().forEach(x=>{const item=E('div','run-stat');item.append(E('strong','',String(x.value)),E('span','',x.name));stat.append(item)});panel.append(stat);
+ panel.append(E('p','small','Stage '+stage()+' · Best run: '+best+' customers'));
+ if(review&&!run.dead){
+  panel.append(E('h3','','Upgrades'));const list=E('div','upgrade-list');
+  UPGRADES.forEach(u=>{
+   const level=run.upgrades[u.id]||0,cost=price(u),row=E('div','upgrade'),copy=E('div'),btn=E('button','',level>=u.max?'Maxed':cost+' pts');
+   copy.append(E('b','',u.name+(u.id!=='repair'?' · '+level+'/'+u.max:'')),E('p','',u.desc));
+   btn.disabled=run.points<cost||level>=u.max||(u.id==='repair'&&run.reputation>=100);btn.onclick=()=>buy(u);
+   row.append(copy,btn);list.append(row)
+  });panel.append(list)
+ }
+ const next=E('button','run-next',run.dead?'Start new run':review?'Next customer':'Start run');
+ next.onclick=review||run.dead?nextCustomer:start;
+ panel.append(next);
+ return panel
+}
+
 $('live').checked=live;if(saved.light)document.body.classList.add('light');
 function current(){return chats.find(c=>c.id===active)}
-function persist(){try{localStorage.setItem('ytai-v1',JSON.stringify({chats,active,model,live,light:document.body.classList.contains('light')}))}catch{}}
+function persist(){try{localStorage.setItem('ytai-v1',JSON.stringify({chats,active,model,live,run,best,light:document.body.classList.contains('light')}))}catch{}}
 async function api(path,data){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),path==='reply'?170000:15000);
  try{
@@ -334,11 +404,6 @@ function message(m){
  const row=E('div','msg '+m.role),content=E('div','content');
  if(m.role==='player')formatPlayer(content,m.text);else content.textContent=m.text;
  row.append(content);
- if(m.role==='player'){
-  const tools=E('div','tools'),copy=E('button','','Copy');
-  copy.onclick=()=>navigator.clipboard.writeText(m.text).then(()=>{copy.textContent='Copied'}).catch(()=>{});
-  tools.append(copy);row.append(tools)
- }
  return row
 }
 function resetComposer(){
@@ -347,27 +412,36 @@ function resetComposer(){
 function render(){
  const c=current(),box=$('messages'),h=$('history');box.replaceChildren();h.replaceChildren();editor=null;
  chats.forEach(x=>{
-  const b=E('button','history'+(x.id===active?' active':''));
-  b.append(E('span','',x.messages[0]?.text.slice(0,65)||'New chat'));
-  const del=E('span','remove','×');del.title='Delete conversation';
-  del.onclick=e=>{e.stopPropagation();if(busy)return;chats=chats.filter(y=>y!==x);if(active===x.id)active=chats[0]?.id||null;delete drafts[x.id];error='';persist();render();focusEditor()};
-  b.append(del);b.onclick=()=>{if(busy)return;active=x.id;error='';persist();render();focusEditor()};h.append(b)
+  const btn=E('button','history'+(x.id===active?' active':''));
+  btn.append(E('span','',x.messages[0]?.text.slice(0,65)||'New chat'));
+  const del=E('span','remove','×');del.title='Delete archived conversation';
+  del.onclick=e=>{e.stopPropagation();if(busy||x.id===run.active||x.id===run.pending)return;chats=chats.filter(y=>y!==x);if(active===x.id)active=run.active||run.pending||null;delete drafts[x.id];error='';persist();render();focusEditor()};
+  btn.append(del);btn.onclick=()=>{if(busy)return;active=x.id;error='';persist();render();focusEditor()};h.append(btn)
  });
  if(!c){
-  const empty=E('div','empty'),mark=E('span','logo');mark.innerHTML='<svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 3 24.5 15.5 37 20 24.5 24.5 20 37 15.5 24.5 3 20 15.5 15.5Z"/><path d="m30 3 1.8 5.2L37 10l-5.2 1.8L30 17l-1.8-5.2L23 10l5.2-1.8Z" opacity=".5"/></svg>';
-  empty.append(mark,E('h1','','What can I help with?'));
-  if(!busy){const btn=E('button','','Start conversation');btn.onclick=start;empty.append(btn)}
-  box.append(empty)
+  const empty=E('div','empty'),mark=E('span','logo');mark.innerHTML=document.querySelector('.brand .logo').innerHTML;
+  empty.append(mark,E('h1','','What can I help with?'));box.append(empty);
+  if(!busy&&canStart())box.append(showRunPanel(null));
+  if(!busy&&(run.active||run.pending)){const back=E('button','retry','Return to current session');back.onclick=()=>{active=run.active||run.pending;render();focusEditor()};box.append(back)}
  }else{
   c.messages.forEach(m=>box.append(message(m)));
-  if(!busy&&c.messages.at(-1)?.role==='player'){const retry=E('button','retry','Retry');retry.onclick=respond;box.append(retry)}
-  if(!busy&&c.messages.at(-1)?.role==='human'){
+  if(!busy&&c.id===run.pending&&c.review)box.append(showRunPanel(c));
+  else if(c.review){
+   const past=E('div','run-panel');past.append(E('div','review-label','PAST CUSTOMER REVIEW'),E('div','review-stars','★'.repeat(c.review.stars)+'☆'.repeat(5-c.review.stars)),E('p','review-text',c.review.text));box.append(past)
+  }
+  if(!busy&&c.id===run.active&&!c.ended&&c.messages.at(-1)?.role==='player'){
+   const retry=E('button','retry','Retry');retry.onclick=respond;box.append(retry)
+  }
+  if(!busy&&c.id===run.active&&!c.ended&&c.messages.at(-1)?.role==='human'){
    const row=E('div','msg player');editor=E('div','content assistant-editor');
    editor.contentEditable='plaintext-only';editor.setAttribute('aria-label','Write assistant response directly in chat');editor.spellcheck=false;editor.textContent=drafts[c.id]||'';
-   const tools=E('div','editor-tools'),hint=E('span','small','Enter to finish · Shift+Enter for a new line'),done=E('button','','Finish response');
-   done.disabled=!editor.innerText.trim();done.onclick=send;tools.append(hint,done);row.append(editor,tools);box.append(row);
-   editor.addEventListener('input',()=>{drafts[c.id]=editor.innerText;done.disabled=!editor.innerText.trim();bottom()});
+   row.append(editor);box.append(row);
+   editor.addEventListener('input',()=>{drafts[c.id]=editor.innerText;bottom()});
    editor.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}})
+  }
+  if(!busy&&c.id!==run.active&&c.id!==run.pending){
+   const back=E('button','retry',run.active||run.pending?'Return to current session':'Back to run');
+   back.onclick=()=>{active=run.active||run.pending||null;persist();render();focusEditor()};box.append(back)
   }
  }
  if(error)box.append(E('div','problem',error));
@@ -391,28 +465,28 @@ async function check(){
  }catch(e){$('connection').textContent='Ollama offline — start it first'}
 }
 async function start(){
- if(busy)return;busy=true;error='';technical='';active=null;render();resetComposer();
+ if(!canStart()){if(!busy){active=run.active||run.pending||null;render();focusEditor()}return}busy=true;error='';technical='';active=null;render();resetComposer();
  try{
   const excluded=chats.map(c=>c.source?.id).filter(Boolean);
-  const j=await api('new',{model,live,excluded,used_openings:chats.map(c=>c.messages[0]?.text).filter(Boolean)});
+  const j=await api('new',{model,live,excluded,stage:stage(),used_openings:chats.map(c=>c.messages[0]?.text).filter(Boolean)});
   await typeHuman(j.message);
   const c={...j,id:globalThis.crypto?.randomUUID?.()||String(Date.now())+'-'+Math.random().toString(36).slice(2),messages:[{role:'human',text:j.message}]};
-  delete c.message;chats.unshift(c);active=c.id;technical=c.warning||'';persist()
+  delete c.message;c.runId=run.id;chats.unshift(c);active=c.id;run.active=c.id;technical=c.warning||'';persist()
  }catch(e){technical=e.message;error='Could not start the conversation. Try again.'}
  finally{busy=false;resetComposer();render();focusEditor()}
 }
 async function respond(){
- const c=current();if(busy||!c||c.messages.at(-1)?.role!=='player')return;
+ const c=current();if(busy||!c||c.id!==run.active||c.ended||c.messages.at(-1)?.role!=='player')return;
  busy=true;error='';technical='';render();resetComposer();
  try{
-  const j=await api('reply',{model,style:c.style,goal:c.goal,messages:c.messages});
-  await typeHuman(j.message);c.messages.push({role:'human',text:j.message});c.warning='';persist()
+  const j=await api('reply',{model,style:c.style,customer:c.customer,goal:c.goal,messages:c.messages,stage:stage(),extra_patience:run.upgrades.patience||0});
+  if(j.message){await typeHuman(j.message);c.messages.push({role:'human',text:j.message})}c.warning='';if(j.ended){applyReview(c,j.review)}else{persist()}
  }catch(e){technical=e.message;error='Message failed to arrive. Try again.'}
  finally{busy=false;resetComposer();render();focusEditor()}
 }
 function send(){
  const c=current(),value=editor?.innerText.trim();
- if(busy||!c||!value||c.messages.at(-1)?.role!=='human')return;
+ if(busy||!c||c.id!==run.active||c.ended||!value||c.messages.at(-1)?.role!=='human')return;
  c.messages.push({role:'player',text:value});delete drafts[c.id];persist();respond()
 }
 $('new').onclick=start;
@@ -423,7 +497,7 @@ $('theme').onclick=()=>{document.body.classList.toggle('light');persist()};
 $('settings-toggle').onclick=()=>{$('settings').classList.toggle('hidden');credits()};
 $('close-settings').onclick=()=>{$('settings').classList.add('hidden');focusEditor()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('settings').classList.add('hidden');focusEditor()}});
-render();check();focusEditor();
+if(run.active||run.pending){active=run.active||run.pending}render();check();focusEditor();
 </script></body></html>"""
 
 class Handler(BaseHTTPRequestHandler):
