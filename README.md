@@ -13,16 +13,18 @@ A Windows-first, single-player reverse chatbot simulator. You type the assistant
 
    This model is approximately 9.3 GB; allow additional disk and GPU memory for runtime.
 5. Double-click **Play.bat**. Your default browser opens the game at http://127.0.0.1:8765.
-6. Click **New conversation**, then type your reply. Enter sends; Shift+Enter creates a new line.
+6. Click **New conversation**, then type your reply. Type directly into the assistant's response in the conversation. Enter finishes your response; Shift+Enter creates a new line. The bottom composer belongs to the simulated human.
 
 Alternatively, run `py game.py` (or `python game.py`) in the extracted directory. No pip packages required. Keep the terminal open while playing. Close it to stop the server.
 
 ## Prototype features
 
+The fictional chatbot is named **Vela**, with a custom four-point star logo. Model controls, forum credits and diagnostics are tucked into Settings.
+
 - ChatGPT-inspired desktop interface, reversed roles, dark/light modes, and saved conversation sidebar.
-- Live assistant-style answer preview with a typing caret; basic bold, inline code and fenced-code formatting.
-- Simulated human personalities and context-aware replies generated via local Ollama.
-- Real opening topics from 15 public Stack Exchange communities. The first message uses a real question title directly, with its source, author and license shown in a collapsible attribution panel. This avoids waiting for model loading before gameplay starts.
+- Direct assistant typing in the conversation with no player composer; basic bold, inline code and fenced-code formatting after sending. The simulated human types into the bottom composer and sends the completed message.
+- Simulated human personalities and short context-aware replies generated via local Ollama, using an explicitly labeled conversation transcript.
+- Real opening topics from 15 public Stack Exchange communities. The first message uses a real question title directly, with its source, author and license available in Settings → Source credits. This avoids waiting for model loading before gameplay starts.
 - Local question cache; disable "Fetch real forum questions" to use cached questions offline. If no unused cached questions are available, the game labels a built-in offline example explicitly.
 - Switch between installed Ollama models in the sidebar. Refresh after installing another model.
 - Retry failed responses without losing the player's answer.
@@ -39,8 +41,8 @@ Source content retains its original license; adapted questions are credited to t
 
 ## Scope
 
-Version 0.2 is a minimal gameplay prototype. No accounts, scoring, company management, or native executable yet. Forum integration currently uses Stack Exchange titles only, not entire threads or Reddit. The browser is just the interface for the local game, not a hosted website.
+Version 0.3 is a minimal gameplay prototype. No accounts, scoring, company management, or native executable yet. Forum integration currently uses Stack Exchange titles only, not entire threads or Reddit. The browser is just the interface for the local game, not a hosted website.
 
 ## Troubleshooting v0.2
 
-The first question no longer requires local inference. Offline mode opens a cached or built-in question immediately; live fetching has a short timeout. The first reply may take longer while Ollama loads the model. Check the status at the top of the game and the terminal log. If generation fails, use Retry user response. Run `ollama ps` in a second PowerShell window to see whether the model is running on GPU or CPU. For a direct inference test, run `ollama run qwen3:14b "Say hello in one sentence."`.
+The first question no longer requires local inference. Offline mode opens a cached or built-in question immediately; live fetching has a short timeout. The first reply may take longer while Ollama loads the model. Check Settings for the latest error details and the terminal for loading diagnostics. If generation fails, use Retry user response. Run `ollama ps` in a second PowerShell window to see whether the model is running on GPU or CPU. For a direct inference test, run `ollama run qwen3:14b "Say hello in one sentence."`.
