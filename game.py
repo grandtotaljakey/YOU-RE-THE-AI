@@ -18,9 +18,495 @@ OLLAMA = "http://127.0.0.1:11434"
 DEFAULT_MODEL = "qwen3:14b"
 DATA = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "YoureTheAI"
 CACHE = DATA / "questions.json"
-SITES = ["gaming", "cooking", "diy", "superuser", "travel", "english",
-         "movies", "scifi", "worldbuilding", "photography", "bicycles",
-         "math", "electronics", "stackoverflow", "writing"]
+TOPIC_GROUPS = [
+  [
+    "Gaming",
+    [
+      "gaming"
+    ],
+    [
+      "what are some ways to get better at aiming without spending hours practicing?",
+      "why do open world games sometimes feel empty even when the map is huge?"
+    ]
+  ],
+  [
+    "Cooking",
+    [
+      "cooking"
+    ],
+    [
+      "how do i make crispy potatoes without deep frying them?",
+      "what can i make with eggs rice and leftover chicken?"
+    ]
+  ],
+  [
+    "Baking",
+    [
+      "cooking"
+    ],
+    [
+      "why do my cookies come out flat every time?",
+      "can i make bread without a stand mixer?"
+    ]
+  ],
+  [
+    "Computers",
+    [
+      "superuser",
+      "apple",
+      "askubuntu",
+      "unix"
+    ],
+    [
+      "my computer keeps waking up by itself, any idea why?",
+      "how can i tell whats taking up all my disk space?"
+    ]
+  ],
+  [
+    "Phones",
+    [
+      "android",
+      "apple"
+    ],
+    [
+      "why is my phone charging so slowly all of a sudden?",
+      "how do i move photos to my computer without losing quality?"
+    ]
+  ],
+  [
+    "Programming",
+    [
+      "stackoverflow",
+      "softwareengineering"
+    ],
+    [
+      "can you explain recursion without using complicated math?",
+      "why does my python list change when i edit a different variable?"
+    ]
+  ],
+  [
+    "Movies and television",
+    [
+      "movies",
+      "scifi"
+    ],
+    [
+      "why do some movie scenes look weirdly smooth?",
+      "help me understand why a film might have an unreliable narrator"
+    ]
+  ],
+  [
+    "Music",
+    [
+      "music",
+      "sound"
+    ],
+    [
+      "why does a song sound different when i play it on headphones?",
+      "how do i write a melody that doesnt sound boring?"
+    ]
+  ],
+  [
+    "Art and design",
+    [
+      "graphicdesign",
+      "crafts"
+    ],
+    [
+      "how do i pick colors that actually look good together?",
+      "can you help me come up with a poster idea for a school event?"
+    ]
+  ],
+  [
+    "Photography",
+    [
+      "photo"
+    ],
+    [
+      "why are my photos blurry indoors even when i hold still?",
+      "how do i photograph the moon with a regular camera?"
+    ]
+  ],
+  [
+    "Travel",
+    [
+      "travel"
+    ],
+    [
+      "what should i pack for a three day trip with only a backpack?",
+      "how do i plan a vacation without scheduling every minute?"
+    ]
+  ],
+  [
+    "Languages",
+    [
+      "english",
+      "ell",
+      "languagelearning"
+    ],
+    [
+      "why is the word read pronounced two different ways?",
+      "whats a good way to practice a language when nobody around me speaks it?"
+    ]
+  ],
+  [
+    "Math",
+    [
+      "math"
+    ],
+    [
+      "why cant you divide by zero? explain it like im new to algebra",
+      "how can i calculate the chance of rolling the same number twice?"
+    ]
+  ],
+  [
+    "Physics",
+    [
+      "physics"
+    ],
+    [
+      "how does a thermos keep drinks hot and cold?",
+      "why does a moving bike stay upright more easily?"
+    ]
+  ],
+  [
+    "Space",
+    [
+      "astronomy",
+      "space"
+    ],
+    [
+      "could you see the milky way from another galaxy?",
+      "why doesnt the moon fall into earth?"
+    ]
+  ],
+  [
+    "Chemistry",
+    [
+      "chemistry"
+    ],
+    [
+      "why does salt dissolve in water but not oil?",
+      "what makes some metals change color over time?"
+    ]
+  ],
+  [
+    "Biology",
+    [
+      "biology"
+    ],
+    [
+      "why do some animals sleep standing up?",
+      "how do plants know which direction to grow?"
+    ]
+  ],
+  [
+    "Earth and weather",
+    [
+      "earthscience"
+    ],
+    [
+      "why does it sometimes smell different right before it rains?",
+      "how do mountains affect the weather around them?"
+    ]
+  ],
+  [
+    "History",
+    [
+      "history",
+      "hsm"
+    ],
+    [
+      "how did people keep food cold before refrigerators?",
+      "why did so many old cities build walls around themselves?"
+    ]
+  ],
+  [
+    "Books",
+    [
+      "literature"
+    ],
+    [
+      "why do some novels switch between different narrators?",
+      "help me figure out how to get back into reading"
+    ]
+  ],
+  [
+    "Creative writing",
+    [
+      "writing",
+      "worldbuilding"
+    ],
+    [
+      "write a short opening for a story about a town where nobody can lie",
+      "help me name a fictional city built on floating islands"
+    ]
+  ],
+  [
+    "Pets",
+    [
+      "pets"
+    ],
+    [
+      "why does my cat follow me around but hate being picked up?",
+      "how can i keep a bored dog entertained indoors?"
+    ]
+  ],
+  [
+    "Gardening",
+    [
+      "gardening"
+    ],
+    [
+      "why are the leaves on my indoor plant turning yellow?",
+      "what can i grow in a small pot on a windowsill?"
+    ]
+  ],
+  [
+    "Sports",
+    [
+      "sports",
+      "fitness"
+    ],
+    [
+      "why do teams sometimes pull their goalie near the end?",
+      "how can i practice serving a volleyball without a partner?"
+    ]
+  ],
+  [
+    "Outdoor activities",
+    [
+      "outdoors",
+      "bicycles"
+    ],
+    [
+      "what should i bring on a short day hike?",
+      "why does my bike make a clicking noise when i pedal?"
+    ]
+  ],
+  [
+    "Cars and engines",
+    [
+      "mechanics"
+    ],
+    [
+      "why does my car make a squeaking sound when it starts?",
+      "what does an alternator actually do?"
+    ]
+  ],
+  [
+    "Electronics",
+    [
+      "electronics",
+      "arduino",
+      "raspberrypi"
+    ],
+    [
+      "how does a rechargeable battery know when its full?",
+      "what is the difference between voltage and current?"
+    ]
+  ],
+  [
+    "Home repair",
+    [
+      "diy"
+    ],
+    [
+      "why does my door stick more when its humid?",
+      "how can i figure out where a draft is coming from in my room?"
+    ]
+  ],
+  [
+    "Board games",
+    [
+      "boardgames",
+      "rpg",
+      "puzzling"
+    ],
+    [
+      "help me come up with a fun board game rule for two people",
+      "what makes a puzzle satisfying instead of frustrating?"
+    ]
+  ],
+  [
+    "Work and careers",
+    [
+      "workplace",
+      "academia"
+    ],
+    [
+      "how do i politely ask my boss for clearer instructions?",
+      "what should i put on a resume if i have never had a job?"
+    ]
+  ],
+  [
+    "Money basics",
+    [
+      "money",
+      "economics"
+    ],
+    [
+      "what does compound interest mean in simple terms?",
+      "how do i make a budget that i will actually stick to?"
+    ]
+  ],
+  [
+    "Social situations",
+    [
+      "interpersonal"
+    ],
+    [
+      "how do i tell a friend i need some time alone without sounding rude?",
+      "what do i say when i forget someones name?"
+    ]
+  ],
+  [
+    "Psychology and thinking",
+    [
+      "psychology",
+      "philosophy"
+    ],
+    [
+      "why do songs get stuck in your head?",
+      "why is it harder to make decisions when there are too many options?"
+    ]
+  ],
+  [
+    "Study and learning",
+    [],
+    [
+      "i have a test tomorrow and havent studied much. help me make a plan",
+      "whats the best way to remember a bunch of vocabulary words?"
+    ]
+  ],
+  [
+    "Everyday decisions",
+    [],
+    [
+      "help me decide what to do on a rainy saturday",
+      "i have like 20 minutes before i need to leave, what can i get done?"
+    ]
+  ],
+  [
+    "Casual conversation",
+    [],
+    [
+      "im so bored rn give me something interesting to think about",
+      "whats a weird fact that sounds completely made up?"
+    ]
+  ],
+  [
+    "Humor",
+    [],
+    [
+      "give me a terrible joke i can tell my friends",
+      "come up with a funny excuse for why my socks dont match"
+    ]
+  ],
+  [
+    "Brainstorming",
+    [],
+    [
+      "i want to invent something useful for people who lose their keys all the time",
+      "give me ideas for a small project i could finish in one weekend"
+    ]
+  ],
+  [
+    "Writing messages",
+    [],
+    [
+      "help me write a text asking if my friend is free this weekend",
+      "can you make a thank you message sound less formal?"
+    ]
+  ],
+  [
+    "Organization",
+    [],
+    [
+      "my room is a mess and i dont know where to start",
+      "help me organize a folder full of random files"
+    ]
+  ],
+  [
+    "Food and shopping",
+    [],
+    [
+      "what are some easy snacks that arent just chips?",
+      "help me figure out a grocery list for a few simple meals"
+    ]
+  ],
+  [
+    "Hypotheticals",
+    [],
+    [
+      "what would happen if gravity suddenly became half as strong?",
+      "if animals could talk which one would be the funniest?"
+    ]
+  ],
+  [
+    "Technology and future",
+    [
+      "ai",
+      "iot"
+    ],
+    [
+      "how does noise cancelling work?",
+      "what would a smart home look like if it didnt need wifi?"
+    ]
+  ],
+  [
+    "Hobbies and crafts",
+    [
+      "crafts",
+      "woodworking",
+      "3dprinting"
+    ],
+    [
+      "what is a fun craft i can do using cardboard?",
+      "why does a 3d print sometimes peel off the build plate?"
+    ]
+  ],
+  [
+    "Geography",
+    [
+      "gis"
+    ],
+    [
+      "why do some countries have such strange borders?",
+      "how do maps make a round earth fit onto a flat screen?"
+    ]
+  ],
+  [
+    "Fashion and clothes",
+    [],
+    [
+      "how do i stop black shirts from fading so fast?",
+      "what colors go well with dark green pants?"
+    ]
+  ],
+  [
+    "Time management",
+    [],
+    [
+      "i keep putting off a task even though it only takes ten minutes",
+      "help me make a simple morning routine"
+    ]
+  ],
+  [
+    "Explaining things",
+    [],
+    [
+      "explain how a microwave heats food without using complicated terms",
+      "how would you explain the internet to someone from 1900?"
+    ]
+  ]
+]
+TOPIC_MAP = {name: (sites, examples) for name, sites, examples in TOPIC_GROUPS}
+SITE_TOPICS = {}
+for name, sites, examples in TOPIC_GROUPS:
+    for site in sites:
+        SITE_TOPICS.setdefault(site, name)
+SITE_BACKOFF = {}
 STYLES = [
     "casual and concise; mostly lowercase", "polite, curious, and specific",
     "impatient and direct but not abusive", "skeptical; asks for evidence if needed",
@@ -39,24 +525,6 @@ def progress(message):
     PROGRESS = message
     print('[game] ' + message, flush=True)
 
-OFFLINE_QUESTIONS = [
-    'why does my computer get slower when i have a bunch of chrome tabs open?',
-    'How do I make fried rice without it turning mushy?',
-    'why do games sometimes stutter even when my fps is high?',
-    'Can you explain why the moon looks bigger near the horizon?',
-    'I keep forgetting things I study. Is there a better way to remember them?',
-    'How do I get better at drawing faces?',
-    'Why does my phone battery drain faster when it is cold?',
-    'what is the difference between a router and a modem?',
-    'How would you make a believable fictional planet?',
-    'why does bread get hard when you leave it out?',
-    'Is there a way to organize a huge folder of photos quickly?',
-    'How do I tell whether a bike tire needs more air?',
-    'Can you explain why some metals rust and others do not?',
-    'what makes a good plot twist in a story?',
-    'Why do some movies look smooth and others look choppy?',
-    'How can I get better at estimating distances?'
-]
 def read_cache():
     try:
         return json.loads(CACHE.read_text(encoding="utf-8"))
@@ -80,40 +548,68 @@ def request_json(url, payload=None, timeout=20):
         if r.headers.get("Content-Encoding") == "gzip":
             raw = gzip.decompress(raw)
         return json.loads(raw)
-def question(excluded, live):
+def choose_topic(recent):
+    # Select from topic groups absent from the last 20 sessions. Cache size never affects topic probability.
+    recent = [x for x in recent[:20] if x in TOPIC_MAP]
+    eligible = [name for name in TOPIC_MAP if name not in recent]
+    return random.choice(eligible or list(TOPIC_MAP))
+
+def question(topic, excluded, used, live):
     global BACKOFF
+    sites, examples = TOPIC_MAP[topic]
+    if not sites:
+        return None
     with LOCK:
         rows = read_cache()
-        candidates = [r for r in rows if r["id"] not in excluded]
-        # Replenish occasionally; never contact the forum when offline mode is selected.
-        if live and time.time() >= BACKOFF and (len(candidates) < 8 or random.random() < .18):
-            site = random.choice(SITES)
-            params = urllib.parse.urlencode({"site": site, "sort": "votes", "order": "desc",
-                "pagesize": 40, "page": random.randint(1, 12), "min": 1})
-            try:
-                data = request_json("https://api.stackexchange.com/2.3/questions?" + params, timeout=5)
-                if data.get("backoff"):
-                    BACKOFF = time.time() + data["backoff"]
-                if data.get("quota_remaining", 1) == 0:
-                    BACKOFF = max(BACKOFF, time.time() + 3600)
-                known = {r["id"] for r in rows}
-                for item in data.get("items", []):
-                    if item.get("closed_date") or not item.get("link") or not item.get("title"):
-                        continue
-                    key = site + ":" + str(item["question_id"])
-                    if key in known:
-                        continue
-                    owner = item.get("owner") or {}
-                    rows.append({"id": key, "title": html.unescape(item["title"]),
-                        "url": item["link"], "author": html.unescape(owner.get("display_name", "Unknown")),
-                        "author_url": owner.get("link", ""), "license": item.get("content_license", "See original post"),
-                        "site": site})
-                    known.add(key)
-                save_cache(rows)
-            except Exception:
-                BACKOFF = max(BACKOFF, time.time() + 60)
-        candidates = [r for r in rows if r["id"] not in excluded]
-        return random.choice(candidates) if candidates else None
+        candidates = [r for r in rows if r.get("site") in sites and r.get("id") not in excluded
+                      and r.get("title") not in used and r.get("title")]
+        # Fetch the selected topic, not whatever happens to dominate the existing cache.
+        if live and time.time() >= BACKOFF and (not candidates or random.random() < .25):
+            eligible_sites = [site for site in sites if time.time() >= SITE_BACKOFF.get(site, 0)]
+            if eligible_sites:
+                site = random.choice(eligible_sites)
+                params = {"site": site, "sort": "votes", "order": "desc",
+                          "pagesize": 30, "page": random.randint(1, 5), "min": 1}
+                # Distinguish baking from general cooking despite sharing a community.
+                if topic == "Baking":
+                    params["tagged"] = "baking"
+                try:
+                    data = request_json("https://api.stackexchange.com/2.3/questions?" + urllib.parse.urlencode(params), timeout=5)
+                    if data.get("backoff"):
+                        BACKOFF = time.time() + data["backoff"]
+                    if data.get("quota_remaining", 1) == 0:
+                        BACKOFF = max(BACKOFF, time.time() + 3600)
+                    known = {r["id"] for r in rows}
+                    for item in data.get("items", []):
+                        if item.get("closed_date") or not item.get("link") or not item.get("title"):
+                            continue
+                        key = site + ":" + str(item["question_id"])
+                        if key in known:
+                            continue
+                        owner = item.get("owner") or {}
+                        rows.append({"id": key, "title": html.unescape(item["title"]),
+                            "url": item["link"], "author": html.unescape(owner.get("display_name", "Unknown")),
+                            "author_url": owner.get("link", ""), "license": item.get("content_license", "See original post"),
+                            "site": site, "topic": topic, "tags": item.get("tags", [])})
+                        known.add(key)
+                    save_cache(rows)
+                except Exception as exc:
+                    SITE_BACKOFF[site] = time.time() + 120
+                    progress("Forum fetch unavailable for " + site + ": " + str(exc))
+        candidates = [r for r in rows if r.get("site") in sites and r.get("id") not in excluded
+                      and r.get("title") not in used and r.get("title")]
+        if topic == "Baking":
+            candidates = [r for r in candidates if r.get("topic") == "Baking" or
+                          any(t in r.get("tags", []) for t in ("baking", "bread", "cakes", "cookies", "pastry"))]
+        elif topic == "Cooking":
+            candidates = [r for r in candidates if r.get("topic") != "Baking"]
+        # Avoid favoring an individual site just because it supplied a bigger batch.
+        available = sorted({r["site"] for r in candidates})
+        if not available:
+            return None
+        chosen = random.choice(available)
+        return random.choice([r for r in candidates if r["site"] == chosen])
+
 def generate(model, system, messages, predict=320, schema=None):
     # Roles are inverted: human player's messages are user input to the model;
     # model's assistant output is the simulated human.
@@ -215,19 +711,34 @@ def new_chat(data):
     style = customer["style"]
     live = bool(data.get("live", True))
     progress("Fetching a forum question" if live else "Choosing an offline question")
-    source = question(set(data.get("excluded", [])), live)
+    used = set(data.get("used_openings", []))
+    recent = []
+    for entry in data.get("recent_topics", [])[:20]:
+        if isinstance(entry, str):
+            recent.append(entry if entry in TOPIC_MAP else SITE_TOPICS.get(entry, ""))
+    topic = choose_topic(recent)
+    source = question(topic, set(data.get("excluded", [])), used, live)
     if source:
         goal = source["title"]
-        progress("Forum question ready")
-        return {"customer": customer, "style": style, "goal": goal, "source": source,
-                "message": goal, "original": True}
-    used = set(data.get("used_openings", []))
-    options = [q for q in OFFLINE_QUESTIONS if q not in used] or OFFLINE_QUESTIONS
+        progress("Forum question ready: " + topic)
+        return {"customer": customer, "style": style, "goal": goal, "topic": topic,
+                "source": source, "message": goal, "original": True}
+    examples = TOPIC_MAP[topic][1]
+    options = [q for q in examples if q not in used]
+    if not options:
+        # Prefer another non-recent topic with an unused opening over an exact repeat.
+        alternatives = [(name, [q for q in pair[1] if q not in used])
+                        for name, pair in TOPIC_MAP.items() if name not in recent]
+        alternatives = [(name, qs) for name, qs in alternatives if qs]
+        if alternatives:
+            topic, options = random.choice(alternatives)
+        else:
+            options = examples
     goal = random.choice(options)
-    progress("Offline question ready")
-    return {"customer": customer, "style": style, "goal": goal, "source": None,
-            "message": goal, "offline_example": True,
-            "warning": "Forum unavailable or cache empty; using a built-in question." if live else ""}
+    progress("Built-in question ready: " + topic)
+    return {"customer": customer, "style": style, "goal": goal, "topic": topic,
+            "source": None, "message": goal, "offline_example": True,
+            "warning": "" }
 def reply(data):
     messages = data.get("messages", [])
     if not isinstance(messages, list) or not messages or messages[-1].get("role") != "player":
@@ -331,7 +842,7 @@ PAGE = r"""<!doctype html>
 <title>Vela</title><style>
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#212121;--side:#171717;--text:#ececec;--muted:#a9a9a9;--line:#383838;--bubble:#303030} body.light{color-scheme:light;--bg:#fff;--side:#f5f5f5;--text:#202020;--muted:#686868;--line:#ddd;--bubble:#f1f1f1} body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;height:100vh;display:flex;overflow:hidden} button,textarea,select{font:inherit;color:inherit} button{cursor:pointer;border:0;background:transparent;border-radius:9px;padding:8px 11px} button:hover{background:var(--bubble)} button:disabled{opacity:.45;cursor:default} aside{width:260px;background:var(--side);padding:13px;display:flex;flex-direction:column;gap:8px;flex-shrink:0} .brand{display:flex;align-items:center;justify-content:space-between;font-size:19px;font-weight:600;padding:3px 7px 13px} .new{text-align:left;display:flex;justify-content:space-between} .small{font-size:12px;color:var(--muted)} #history{flex:1;overflow:auto} .history{display:flex;width:100%;align-items:center;gap:8px;margin:2px 0;text-align:left;white-space:nowrap} .history span{overflow:hidden;text-overflow:ellipsis;flex:1} .history.active{background:var(--bubble)} .history .remove{opacity:.45;padding:0 4px;cursor:pointer} .history .remove:hover{opacity:1} .settings{border-top:1px solid var(--line);padding:12px 5px;display:grid;gap:9px} select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px;width:100%} .settings label{font-size:13px} main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative} header{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;flex-shrink:0} header strong{font-size:19px;font-weight:550} #status{font-size:12px;color:var(--muted);text-align:right} #scroll{flex:1;overflow:auto;scroll-behavior:smooth} #messages{max-width:800px;margin:auto;padding:24px 24px 36px;min-height:100%} .empty{min-height:55vh;display:grid;place-content:center;text-align:center;gap:9px} .empty h1{font-weight:550;font-size:28px;margin:0} .empty p{color:var(--muted);margin:0} .msg{margin:0 0 30px;display:flex;flex-direction:column;align-items:flex-start} .msg.human{align-items:flex-end} .content{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-size:16px} .human .content{background:var(--bubble);border-radius:24px;padding:10px 19px;max-width:82%} .player .content{width:100%}.content pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--side);border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.6 Consolas,monospace}.content code{background:var(--bubble);padding:2px 4px;border-radius:4px;font-family:Consolas,monospace} .tools{display:flex;gap:5px;color:var(--muted);font-size:13px;margin-top:7px} .source{max-width:82%;margin-top:5px;text-align:right;font-size:11px;color:var(--muted)} a{color:inherit;text-decoration:underline;text-underline-offset:2px} .draft .content:after{content:"";display:inline-block;background:currentColor;width:7px;height:15px;margin-left:3px;vertical-align:middle;animation:blink 1s steps(2) infinite}@keyframes blink{to{opacity:0}} .typing{color:var(--muted);font-size:13px;padding:8px 0;animation:pulse 1.2s infinite alternate}@keyframes pulse{to{opacity:.35}} footer{width:100%;max-width:848px;margin:0 auto;padding:0 24px 12px;flex-shrink:0} .composer{border:1px solid var(--line);background:var(--bubble);border-radius:25px;padding:12px 13px 8px;display:grid;gap:8px;box-shadow:0 3px 12px #0001} textarea{background:transparent;border:0;outline:0;resize:none;width:100%;min-height:44px;max-height:160px;padding:3px 8px;line-height:1.5} .controls{display:flex;align-items:center;justify-content:space-between}.send{background:var(--text);color:var(--bg);width:36px;height:36px;border-radius:50%;padding:0;font-size:23px;line-height:1}.send:hover{background:var(--text);opacity:.8}.note{text-align:center;margin-top:8px;color:var(--muted);font-size:11px} #error{color:#e29b88;font-size:13px;min-height:0;margin-bottom:5px;white-space:pre-wrap} #error:empty{display:none}.dot{height:8px;width:8px;background:#888;display:inline-block;border-radius:50%;margin-right:6px}.dot.ok{background:#55b987}.row{display:flex;align-items:center;gap:5px}.retry{border:1px solid var(--line);margin:5px 0}.hidden{display:none!important} @media(max-width:720px){aside{width:190px}header{padding:0 12px}#messages,footer{padding-left:15px;padding-right:15px}}
  .brand{justify-content:flex-start;gap:8px}.brand>button{margin-left:auto}.logo{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none}.logo svg{width:100%;height:100%}.empty .logo{width:48px;height:48px;margin:0 auto 8px}.assistant-editor{width:100%;outline:0;min-height:26px;white-space:pre-wrap;overflow-wrap:anywhere;caret-color:var(--text);cursor:text}.assistant-editor:empty:before{content:"";display:inline-block;background:currentColor;width:7px;height:16px;vertical-align:middle;animation:blink 1s steps(2) infinite}.editor-tools{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:10px}.editor-tools button{background:var(--bubble);font-size:12px}.human-compose{white-space:pre-wrap;overflow-wrap:anywhere;min-height:44px;max-height:160px;overflow:auto;padding:6px 8px;font-size:16px}.human-compose.idle{color:var(--muted)}.human-compose.writing:after{content:"";display:inline-block;width:1px;height:17px;background:var(--text);margin-left:2px;vertical-align:middle;animation:blink 1s steps(2) infinite}.composer{min-height:92px}.composer .send{opacity:.45;cursor:default}.composer .send.active{opacity:1}.settings-panel{position:absolute;z-index:10;left:12px;bottom:60px;width:300px;max-height:75vh;overflow:auto;background:var(--side);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 8px 28px #0004;display:grid;gap:11px}.settings-panel h3{font-size:15px;margin:0;display:flex;align-items:center;justify-content:space-between}.settings-panel label{font-size:13px}.settings-panel .small{overflow-wrap:anywhere}.sidebar-bottom{position:relative}.settings-toggle{width:100%;text-align:left}.problem{color:var(--muted);font-size:13px;margin:10px 0}.empty button{background:var(--bubble);justify-self:center} .run-panel{max-width:720px;margin:22px auto 12px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--side)}.run-panel h2{font-size:22px;font-weight:550;margin:0 0 12px}.run-panel h3{font-size:15px;margin:20px 0 8px}.review-stars{font-size:25px;letter-spacing:3px;color:#e4b85d}.review-text{font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 16px}.run-stats{display:flex;gap:20px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.run-stat{flex:1;min-width:90px}.run-stat strong{display:block;font-size:23px;font-weight:550}.run-stat span{color:var(--muted);font-size:12px}.upgrade-list{display:grid;gap:8px}.upgrade{padding:12px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;gap:10px}.upgrade>div{flex:1;min-width:0}.upgrade b{font-weight:550}.upgrade p{margin:2px 0 0;font-size:12px;color:var(--muted)}.upgrade button{white-space:nowrap;border:1px solid var(--line);background:var(--bubble)}.run-next{margin-top:18px;width:100%;background:var(--text);color:var(--bg);font-weight:600}.run-next:hover{background:var(--text);opacity:.85}.run-meter{height:5px;border-radius:8px;background:var(--line);overflow:hidden;margin:7px 0 12px}.run-meter>div{height:100%;background:#76ba96;transition:width .3s}.review-label{color:var(--muted);font-size:12px;margin-bottom:5px}.run-archive{color:var(--muted);font-size:13px}.run-panel .small{line-height:1.5}</style></head><body>
-<aside><div class="brand"><span class="logo"><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 3 24.5 15.5 37 20 24.5 24.5 20 37 15.5 24.5 3 20 15.5 15.5Z"/><path d="m30 3 1.8 5.2L37 10l-5.2 1.8L30 17l-1.8-5.2L23 10l5.2-1.8Z" opacity=".5"/></svg></span><span>Vela</span><button id="theme" title="Switch theme">◐</button></div><button class="new" id="new">New chat <span>＋</span></button><div class="small" style="padding:9px 10px 0">Recent</div><div id="history"></div><div class="sidebar-bottom"><button class="settings-toggle" id="settings-toggle">⚙ &nbsp; Settings</button><div id="settings" class="settings-panel hidden"><h3>Settings <button id="close-settings" title="Close">×</button></h3><label for="model">Local model</label><select id="model"><option value="qwen3:14b">qwen3:14b</option></select><button id="refresh" style="text-align:left;padding:2px">Refresh models</button><label><input type="checkbox" id="live" checked> Fetch real forum questions</label><div class="small" id="connection">Checking Ollama…</div><div class="small" id="diagnostic"></div><button id="reset-run" style="border:1px solid var(--line);text-align:left">Start new run</button><div class="small">Reset reputation, points and upgrades. Keep chat history and best run.</div><details><summary>Source credits</summary><div class="small" id="credits"></div></details><div class="small">You’re the AI · Prototype 0.5</div></div></div></aside>
+<aside><div class="brand"><span class="logo"><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 3 24.5 15.5 37 20 24.5 24.5 20 37 15.5 24.5 3 20 15.5 15.5Z"/><path d="m30 3 1.8 5.2L37 10l-5.2 1.8L30 17l-1.8-5.2L23 10l5.2-1.8Z" opacity=".5"/></svg></span><span>Vela</span><button id="theme" title="Switch theme">◐</button></div><button class="new" id="new">New chat <span>＋</span></button><div class="small" style="padding:9px 10px 0">Recent</div><div id="history"></div><div class="sidebar-bottom"><button class="settings-toggle" id="settings-toggle">⚙ &nbsp; Settings</button><div id="settings" class="settings-panel hidden"><h3>Settings <button id="close-settings" title="Close">×</button></h3><label for="model">Local model</label><select id="model"><option value="qwen3:14b">qwen3:14b</option></select><button id="refresh" style="text-align:left;padding:2px">Refresh models</button><label><input type="checkbox" id="live" checked> Fetch real forum questions</label><div class="small" id="connection">Checking Ollama…</div><div class="small" id="diagnostic"></div><button id="reset-run" style="border:1px solid var(--line);text-align:left">Start new run</button><div class="small">Reset reputation, points and upgrades. Keep chat history and best run.</div><details><summary>Source credits</summary><div class="small" id="credits"></div></details><div class="small">You’re the AI · Prototype 0.6</div></div></div></aside>
 <main><header><strong>Vela <span style="color:var(--muted);font-size:14px">⌄</span></strong></header><div id="scroll"><div id="messages"></div></div><footer><div class="composer" aria-label="Simulated user message composer"><div id="human-input" class="human-compose idle">Ask anything</div><div class="controls"><span class="small" style="font-size:22px">＋</span><button class="send" id="human-send" disabled title="User sends message">↑</button></div></div><div class="note">Vela can make mistakes. Check important info.</div></footer></main>
 <script>
 const $=id=>document.getElementById(id);
@@ -509,7 +1020,7 @@ async function start(){
  if(!canStart()){if(!busy){active=run.active||run.pending||null;render();focusEditor()}return}busy=true;error='';technical='';active=null;render();resetComposer();
  try{
   const excluded=chats.map(c=>c.source?.id).filter(Boolean);
-  const j=await api('new',{model,live,excluded,stage:stage(),used_openings:chats.map(c=>c.messages[0]?.text).filter(Boolean)});
+  const j=await api('new',{model,live,excluded,stage:stage(),recent_topics:chats.slice(0,20).map(c=>c.topic||c.source?.site||''),used_openings:chats.map(c=>c.messages[0]?.text).filter(Boolean)});
   await typeHuman(j.message);
   const c={...j,id:globalThis.crypto?.randomUUID?.()||String(Date.now())+'-'+Math.random().toString(36).slice(2),messages:[{role:'human',text:j.message}]};
   delete c.message;c.runId=run.id;chats.unshift(c);active=c.id;run.active=c.id;technical=c.warning||'';persist()
