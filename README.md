@@ -17,6 +17,12 @@ A Windows-first, single-player reverse chatbot simulator. You type the assistant
 
 Alternatively, run `py game.py` (or `python game.py`) in the extracted directory. No pip packages required. Keep the terminal open while playing. Close it to stop the server.
 
+## Roguelike mode (v0.4)
+
+Each run starts with 60 reputation and no points. Customers ask follow-ups when they have a reason to continue, or leave when satisfied or frustrated. Their 1–5 star rating and written review appear once the session ends. Reviews award 1, 3, 5, 9, or 13 points and change reputation by -25, -12, -3, +6, or +12 respectively, before upgrades. Zero reputation ends the run. Every three customers advances the stage; higher stages have more demanding reviews and customers become less patient from stage 3 onward. Spend points between sessions on premium traffic, a reputation buffer, longer sessions or a PR campaign. Run progress and best customer count are saved locally. Starting a new run resets points, reputation and upgrades. Previous conversations remain archived.
+
+The default Qwen3 model now uses structured Ollama output for customer decisions and a separate end-of-chat review. Generation may take longer at session end. If an inference request fails, retry; no points are awarded for a failed review. Enter completes your response and Shift+Enter adds a line, with no on-screen instructions during the conversation.
+
 ## Prototype features
 
 The fictional chatbot is named **Vela**, with a custom four-point star logo. Model controls, forum credits and diagnostics are tucked into Settings.
@@ -41,7 +47,7 @@ Source content retains its original license; adapted questions are credited to t
 
 ## Scope
 
-Version 0.3 is a minimal gameplay prototype. No accounts, scoring, company management, or native executable yet. Forum integration currently uses Stack Exchange titles only, not entire threads or Reddit. The browser is just the interface for the local game, not a hosted website.
+Version 0.4 is a minimal gameplay prototype. Includes run-based scoring and upgrades; no accounts or native executable yet. Forum integration currently uses Stack Exchange titles only, not entire threads or Reddit. The browser is just the interface for the local game, not a hosted website.
 
 ## Troubleshooting v0.2
 
